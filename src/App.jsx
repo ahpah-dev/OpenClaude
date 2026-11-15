@@ -8,6 +8,7 @@ import ProjectsView from './components/ProjectsView.jsx';
 import ChatsArchiveView from './components/ChatsArchiveView.jsx';
 import ArtifactsGallery from './components/ArtifactsGallery.jsx';
 import VibeCodingStudio from './components/VibeCodingStudio.jsx';
+import DesignStudio from './components/DesignStudio.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import SetupWizardModal from './components/SetupWizardModal.jsx';
 import WelcomeModal from './components/WelcomeModal.jsx';
@@ -46,8 +47,8 @@ export default function App() {
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeView, setActiveView] = useState(() =>
-    typeof window !== 'undefined' && window.location.hash === '#vibe' ? 'vibe' : 'home'
-  ); // 'home' | 'chat' | 'chats' | 'projects' | 'artifacts' | 'vibe' | '9router-dashboard'
+    typeof window !== 'undefined' && window.location.hash === '#vibe' ? 'vibe' : window.location.hash === '#design' ? 'design' : 'home'
+  ); // 'home' | 'chat' | 'chats' | 'projects' | 'artifacts' | 'vibe' | 'design' | '9router-dashboard'
   const [activeArtifact, setActiveArtifact] = useState(null);
 
   const [selectedBackend, setSelectedBackend] = useState('ollama');
@@ -161,6 +162,8 @@ export default function App() {
     const onHash = () => {
       if (window.location.hash === '#vibe') {
         setActiveView('vibe');
+      } else if (window.location.hash === '#design') {
+        setActiveView('design');
       }
     };
     window.addEventListener('keydown', onKey);
@@ -708,6 +711,16 @@ export default function App() {
             userArtifacts={allSavedArtifacts}
             onPreviewArtifact={(art) => setActiveArtifact(art)}
             onOpenConversation={handleOpenConversation}
+          />
+        )}
+
+        {activeView === 'design' && (
+          <DesignStudio
+            selectedBackend={selectedBackend}
+            selectedModel={selectedModel}
+            modelsData={modelsData}
+            onSelectModel={sharedComposerProps.onSelectModel}
+            extendedThinking={extendedThinking}
           />
         )}
 

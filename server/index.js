@@ -135,6 +135,22 @@ function getEffectiveWorkspaceRoot() {
   return getDefaultWorkspaceRoot();
 }
 
+function buildDesignPromptBlock() {
+  return `<design_studio>
+You are operating inside OpenClaude Design Studio, a visual design tool (an open alternative to Claude Design). The user describes a screen, landing page, dashboard, poster, slide, component or prototype and you produce it as a polished, production-quality visual design that is rendered live on a canvas.
+
+Output rules:
+- Reply with at most 2 short sentences of design rationale, then the design itself.
+- Every design is ONE complete, self-contained HTML document inside a fenced \`\`\`html code block (<!doctype html> ... </html>). Inline all CSS in <style> and all JS in <script>. No build step, no local files.
+- Do NOT put anything after the closing fence except an optional single line of follow-up suggestions.
+- If the user asks for options, directions or variants, output 2-3 separate \`\`\`html blocks, each preceded by a line "### Variant: <short name>".
+- When the user asks to revise ("make the header bigger", "try a dark theme"), return the FULL updated document, never a diff or fragment.
+- Only load external assets from cdnjs.cloudflare.com, cdn.jsdelivr.net or Google Fonts. Use inline SVG for icons and illustrations, and gradients/CSS for imagery. Never reference images that do not exist.
+- Design quality: strong visual hierarchy, a deliberate type scale and 2-3 colour palette defined as CSS variables, generous whitespace, consistent spacing (8px grid), accessible contrast, responsive layout (flex/grid, clamp()), subtle hover states and transitions. Avoid generic placeholder lorem ipsum; write realistic copy.
+- Make it interactive where it helps (tabs, toggles, hover, simple animation) but keep it self-contained.
+</design_studio>`;
+}
+
 function buildEffectiveSystemPrompt({
   settings,
   conversation,
@@ -143,6 +159,7 @@ function buildEffectiveSystemPrompt({
   styleOverrideId,
   artifactsEnabled,
   vibeMode = false,
+  designMode = false,
   workspaceRoot = null,
 }) {
   const baseTemplate =
@@ -191,7 +208,9 @@ function buildEffectiveSystemPrompt({
     prompt += projSection;
   }
 
-  if (vibeMode) {
+  if (designMode) {
+    prompt += `\n\n${buildDesignPromptBlock()}`;
+  } else if (vibeMode) {
     prompt += `\n\n${buildVibeCodingPromptBlock(workspaceRoot || getEffectiveWorkspaceRoot())}`;
   } else {
     const shouldIncludeArtifacts =
@@ -760,6 +779,7 @@ app.post('/api/chat/stream', async (req, res) => {
     extendedThinking,
     artifactsEnabled,
     vibeMode = false,
+    designMode = false,
     workspaceRoot = null,
     temperature,
     maxTokens,
@@ -801,6 +821,7 @@ app.post('/api/chat/stream', async (req, res) => {
       styleOverrideId: styleId,
       artifactsEnabled,
       vibeMode: !!vibeMode,
+      designMode: !!designMode,
       workspaceRoot: workspaceRoot || getEffectiveWorkspaceRoot(),
     });
 

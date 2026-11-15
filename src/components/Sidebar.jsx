@@ -20,6 +20,7 @@ import {
   X,
   Gauge,
   Terminal,
+  Palette,
 } from 'lucide-react';
 import { ClaudeStarburst, NineRouterBadgeIcon, OllamaIcon } from './ClaudeIcons.jsx';
 
@@ -146,6 +147,18 @@ export default function Sidebar({
 
           <button
             type="button"
+            onClick={() => onNavigate('design')}
+            title="Design Studio — design screens & prototypes"
+            className={`w-9 h-9 rounded-xl flex items-center justify-center transition cursor-pointer ${
+              activeView === 'design' ? 'bg-black/10 dark:bg-white/10' : 'hover:bg-black/5 dark:hover:bg-white/5'
+            }`}
+            style={{ color: activeView === 'design' ? 'var(--accent-claude)' : 'var(--text-secondary)' }}
+          >
+            <Palette size={17} />
+          </button>
+
+          <button
+            type="button"
             onClick={() => onNavigate('vibe')}
             title="Vibe Studio — Edit & run files on PC"
             className={`w-9 h-9 rounded-xl flex items-center justify-center transition cursor-pointer ${
@@ -267,6 +280,7 @@ export default function Sidebar({
           { id: 'projects', label: 'Projects', Icon: FolderKanban },
           { id: 'artifacts', label: 'Artifacts', Icon: Box },
           { id: 'vibe', label: 'Vibe Studio', Icon: Terminal, badge: 'PC' },
+          { id: 'design', label: 'Design Studio', Icon: Palette },
         ].map(({ id, label, Icon, badge }) => {
           const active = activeView === id;
           return (
@@ -281,7 +295,7 @@ export default function Sidebar({
               }}
             >
               <span className="flex items-center gap-2.5">
-                <Icon size={16} className={id === 'vibe' ? 'text-[#D97757]' : ''} />
+                <Icon size={16} className={id === 'vibe' || id === 'design' ? 'text-[#D97757]' : ''} />
                 <span>{label}</span>
               </span>
               {badge && (

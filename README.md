@@ -4,7 +4,7 @@
 [![9Router: MIT](https://img.shields.io/badge/9Router-MIT%20License-D97757.svg)](NOTICE)
 [![Website](https://img.shields.io/badge/Website-ahpah--dev.github.io%2FOpenClaude-141413.svg)](https://ahpah-dev.github.io/OpenClaude/)
 
-**OpenClaude** is a complete local desktop & web application replicating the **Claude.ai** interface, typography, Artifacts engine, Projects workspace, Writing Styles, Extended Thinking, Conversation Branching, Customizable System Prompts, and a built-in **Vibe Coding Studio** for editing and running files directly on your PC—powered seamlessly by **[9Router](https://github.com/decolua/9router)** (`localhost:20128`) and **Local [Ollama](https://ollama.com/)** (`localhost:11434`).
+**OpenClaude** is a complete local desktop & web application replicating the **Claude.ai** interface, typography, Artifacts engine, Projects workspace, Writing Styles, Extended Thinking, Conversation Branching, Customizable System Prompts, and a built-in **Design Studio** and **Vibe Coding Studio** for editing and running files directly on your PC—powered seamlessly by **[9Router](https://github.com/decolua/9router)** (`localhost:20128`) and **Local [Ollama](https://ollama.com/)** (`localhost:11434`).
 
 🌐 **Landing Page:** **[https://ahpah-dev.github.io/OpenClaude/](https://ahpah-dev.github.io/OpenClaude/)**
 
@@ -57,7 +57,13 @@ Then open **http://localhost:3099** (and **http://localhost:20128/dashboard** fo
    - Autonomous **Vibe Agent** (`<ocAction>` protocol) that reads, writes, diff-edits, and runs commands directly on your machine with an `Auto-apply` toggle and a 60-step **Undo** history.
    - **Save to PC** button inside every Claude Artifact to export generated apps straight into your local Vibe Studio workspace.
 
-5. **Customizable System Prompt, Writing Styles & Claude Projects**
+5. **Design Studio (Claude Design alternative)**
+   - Describe a screen, landing page, dashboard or component and Claude designs it live on a canvas (streams in as it is written).
+   - Refine by chatting: each reply is a new **version** you can switch between; ask for "3 directions" to get side-by-side **variants**.
+   - Desktop / tablet / mobile frames, zoom, code view, plus **Copy HTML**, **Download**, **Open in new tab** and **Save to PC workspace** (`designs/`).
+   - Works with any 9Router or Ollama model. Open from the sidebar or `#design`.
+
+6. **Customizable System Prompt, Writing Styles & Claude Projects**
    - **Master System Prompt Editor** in **Settings → System Prompt** with presets, dynamic variables (`{{date}}`, `{{user_name}}`, `{{model}}`, `{{os}}`), plus **Per-Chat System Prompt Overrides** right in the conversation header.
    - **Writing Styles**: *Normal*, *Concise*, *Explanatory*, *Formal*, plus unlimited custom user styles.
    - **Claude Projects**: Dedicated workspaces with custom **Project Instructions** and **Project Knowledge Base** documents automatically injected into every chat in that project.
